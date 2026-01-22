@@ -1,42 +1,47 @@
-# flowbite-vue-bug
+# Flowbite-Vue Bug Reproduction
 
-This template should help get you started developing with Vue 3 in Vite.
+This repository is designed to help reproduce the bug in Flowbite-Vue where an issue occurs with the file upload component, causing two images to appear in the file upload input when only one is selected.
 
-## Recommended IDE Setup
+## Steps to Reproduce the Bug
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+1. Clone this repository to your local machine:
 
-## Recommended Browser Setup
+   ```bash
+   git clone <your-repo-url>
+   ```
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+2. Navigate into the project directory:
 
-## Type Support for `.vue` Imports in TS
+   ```bash
+   cd <your-repo-folder>
+   ```
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+3. Install the required dependencies:
 
-## Customize configuration
+   ```bash
+   npm install
+   ```
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+4. Start the development server:
 
-## Project Setup
+   ```bash
+   npm run dev
+   ```
 
-```sh
-npm install
-```
+5. Open the application in your browser:
 
-### Compile and Hot-Reload for Development
+   Navigate to [http://localhost:5173/](http://localhost:5173/).
 
-```sh
-npm run dev
-```
+6. On the page, you’ll see a file upload component.
 
-### Type-Check, Compile and Minify for Production
+7. Click the **upload icon** and select **one image file**.
 
-```sh
-npm run build
-```
+8. Observe the behavior: you should see **two image files** in the file upload input even though only one file was selected.
+
+## Expected Behavior
+
+* The file upload input should show only the selected image file, not duplicate it.
+
+## Current Behavior
+
+* The file upload input displays **two images** when only one is selected.
